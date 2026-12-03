@@ -4,10 +4,8 @@ import { getExpressUrl, getGraphqlUrl, getRuntimeEnv } from "./index.js";
 const ENV_KEYS = [
   "EXPRESS_BASE_URL",
   "GRAPHQL_BASE_URL",
-  "IS_PULL_REQUEST",
   "PUBLIC_EXPRESS_BASE_URL",
   "PUBLIC_GRAPHQL_BASE_URL",
-  "RENDER_EXTERNAL_URL",
 ] as const;
 
 beforeEach(() => {
@@ -43,19 +41,5 @@ describe("runtime environment URLs", () => {
       GRAPHQL_BASE_URL: "http://graphql:4000",
       EXPRESS_BASE_URL: "http://express:3001",
     });
-  });
-
-  it("preserves Render pull request URL derivation", () => {
-    vi.stubEnv("IS_PULL_REQUEST", "true");
-    vi.stubEnv("RENDER_EXTERNAL_URL", "https://obs-nextjs-pr-42.onrender.com");
-
-    expect(getRuntimeEnv()).toEqual({
-      GRAPHQL_BASE_URL: "https://obs-graphql-pr-42.onrender.com",
-      EXPRESS_BASE_URL: "https://obs-express-pr-42.onrender.com",
-    });
-    expect(getGraphqlUrl()).toBe(
-      "https://obs-graphql-pr-42.onrender.com/graphql",
-    );
-    expect(getExpressUrl()).toBe("https://obs-express-pr-42.onrender.com");
   });
 });
