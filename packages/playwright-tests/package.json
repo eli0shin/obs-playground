@@ -13,7 +13,7 @@
     "type-check": "tsc --noEmit"
   },
   "devDependencies": {
-    "@playwright/test": "^1.57.0",
+    "@playwright/test": "^1.65.2",
     "eslint": "^9.39.2",
     "typescript": "^5.9.3"
   }
