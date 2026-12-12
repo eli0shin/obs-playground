@@ -104,7 +104,7 @@ jobs:
 
           # Wait for Express server
           for i in {1..60}; do
-            if curl -s "${EXPRESS_BASE_URL}/health" > /dev/null 2>&1; then
+            if curl -sf "${EXPRESS_BASE_URL}/health" > /dev/null 2>&1; then
               echo "Express server is ready"
               break
             fi
@@ -115,7 +115,7 @@ jobs:
 
           # Wait for GraphQL server
           for i in {1..60}; do
-            if curl -s -X POST "${GRAPHQL_BASE_URL}/graphql" -H 'Content-Type: application/json' -d '{"query":"{__typename}"}' > /dev/null 2>&1; then
+            if curl -sf -X POST "${GRAPHQL_BASE_URL}/graphql" -H 'Content-Type: application/json' -d '{"query":"{__typename}"}' > /dev/null 2>&1; then
               echo "GraphQL server is ready"
               break
             fi
@@ -126,7 +126,7 @@ jobs:
 
           # Wait for normal mode URL
           for i in {1..60}; do
-            if curl -s "${BASE_URL}" > /dev/null 2>&1; then
+            if curl -sf "${BASE_URL}" > /dev/null 2>&1; then
               echo "Normal mode URL is ready"
               break
             fi
@@ -137,7 +137,7 @@ jobs:
 
           # Wait for custom mode URL
           for i in {1..60}; do
-            if curl -s "${CUSTOM_URL}" > /dev/null 2>&1; then
+            if curl -sf "${CUSTOM_URL}" > /dev/null 2>&1; then
               echo "Custom mode URL is ready"
               break
             fi
@@ -148,7 +148,7 @@ jobs:
 
           # Wait for TanStack URL
           for i in {1..60}; do
-            if curl -s "${TANSTACK_URL}" > /dev/null 2>&1; then
+            if curl -sf "${TANSTACK_URL}" > /dev/null 2>&1; then
               echo "TanStack URL is ready"
               break
             fi
