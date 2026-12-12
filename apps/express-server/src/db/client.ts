@@ -3,6 +3,7 @@ import { dirname, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { drizzle } from "drizzle-orm/node-sqlite";
 import * as schema from "./schema";
+import { traceSqlite } from "./tracing";
 
 function getDbPath(): string {
   const raw = process.env.SQLITE_PATH ?? "./data/app.db";
@@ -18,5 +19,5 @@ function openSqlite(dbPath: string): DatabaseSync {
 }
 
 export const dbPath = getDbPath();
-export const sqlite = openSqlite(dbPath);
+export const sqlite = traceSqlite(openSqlite(dbPath), dbPath);
 export const db = drizzle({ client: sqlite, schema });
